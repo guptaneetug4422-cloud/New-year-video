@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Year Wish Video</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  canvas {
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    border-radius: 20px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="videoCanvas" width="360" height="640"></canvas>
+
+<script>
+const canvas = document.getElementById("videoCanvas");
+const ctx = canvas.getContext("2d");
+
+let frame = 0;
+
+// 🖼️ ADD PHOTO (optional)
+const photo = new Image();
+photo.src = "https://i.imgur.com/8Km9tLL.jpg"; // replace with your image URL
+
+function drawText(text, x, y, size, opacity = 1) {
+  ctx.globalAlpha = opacity;
+  ctx.fillStyle = "#FFD700";
+  ctx.font = size + "px Segoe UI";
+  ctx.textAlign = "center";
+  ctx.fillText(text, x, y);
+  ctx.globalAlpha = 1;
+}
+
+function animate() {
+  frame++;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Glow background
+  ctx.beginPath();
+  ctx.arc(180, 100, 120 + Math.sin(frame * 0.05) * 10, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255,215,0,0.15)";
+  ctx.fill();
+
+  // Photo fade-in
+  if (frame > 20) {
+    ctx.save();
+    ctx.globalAlpha = Math.min((frame - 20) / 50, 1);
+    ctx.beginPath();
+    ctx.arc(180, 240, 80, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(photo, 100, 160, 160, 160);
+    ctx.restore();
+  }
+
+  // Text animations
+  if (frame > 60)
+    drawText("Happy New Year ❤️", 180, 70, 28, Math.min((frame - 60) / 40, 1));
+
+  if (frame > 120)
+    drawText(
+      "Is naye saal mein bas tum chahiye,\nHar muskaan tumse hi sajti hai.",
+      180,
+      360,
+      16,
+      Math.min((frame - 120) / 40, 1)
+    );
+
+  if (frame > 200)
+    drawText("I love you, jaana 💖", 180, 420, 20,
+      Math.min((frame - 200) / 40, 1)
+    );
+
+  if (frame > 260)
+    drawText("✨ 2026 ✨", 180, 600, 18,
+      Math.min((frame - 260) / 40, 1)
+    );
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
